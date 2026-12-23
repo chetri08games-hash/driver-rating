@@ -1,97 +1,58 @@
 
+import os
+import psycopg
 from flask import Flask, render_template, request, redirect, url_for, flash
-import sqlite3
-from pathlib import Path
 
-# Create our Flask application
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "local-dev-key")
 
-app.secret_key = "driver-rating-development-key"
-
-# Database location
-DATABASE = Path(__file__).with_name("reviews.db")
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
 
-# Connect to our database
-def get_database():
-    connection = sqlite3.connect(DATABASE)
-    connection.row_factory = sqlite3.Row
-    return connection
-
-
-# Create the reviews table
-def create_database():
-
-    connection = get_database()
-
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS reviews (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            rating INTEGER NOT NULL,
-            review TEXT NOT NULL,
-            cookies INTEGER DEFAULT 0,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-
-    connection.commit()
-    connection.close()
-
-
-# Homepage
 @app.route("/")
 def home():
-
     return render_template("index.html")
 
 
-# Receive submitted reviews
 @app.route("/submit", methods=["POST"])
 def submit_review():
-
     rating = request.form.get("rating", type=int)
     review = request.form.get("review", "").strip()
     cookies = request.form.get("cookies", 0, type=int)
 
-    # Check rating
     if rating is None or not 1 <= rating <= 10:
         flash("Please select a valid rating.")
         return redirect(url_for("home"))
 
-    # Check review
     if not review:
         flash("Please write a short review.")
         return redirect(url_for("home"))
 
-    # Cookie bonus is available only for ratings of 8+
-    if rating < 8:
+    if rating < 8 or cookies not in [0, 1, 2, 3, 5]:
         cookies = 0
 
-    if cookies not in [0, 1, 2, 3, 5]:
-        cookies = 0
+    if not DATABASE_URL:
+        flash("Database connection is not configured.")
+        return redirect(url_for("home"))
 
-    # Save review to database
-    connection = get_database()
+    try:
+        with psycopg.connect(DATABASE_URL, sslmode="require") as connection:
+            connection.execute(
+                """
+                INSERT INTO reviews (rating, review, cookies)
+                VALUES (%s, %s, %s)
+                """,
+                (rating, review, cookies)
+            )
 
-    connection.execute(
-        """
-        INSERT INTO reviews (rating, review, cookies)
-        VALUES (?, ?, ?)
-        """,
-        (rating, review, cookies)
-    )
+        flash("Your review has been submitted. Thank you!")
 
-    connection.commit()
-    connection.close()
-
-    flash("Your review has been submitted. Thank you!")
+    except Exception:
+        app.logger.exception("Could not save review.")
+        flash("Something went wrong. Please try again.")
 
     return redirect(url_for("home"))
 
 
-# Start the application
 if __name__ == "__main__":
-
-    create_database()
-
     app.run(debug=True)
