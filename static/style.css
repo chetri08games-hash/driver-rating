@@ -1,0 +1,248 @@
+
+/* 1. Basic page settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f5f9;
+    color: #252538;
+    min-height: 100vh;
+}
+
+
+/* 2. Main page layout */
+
+.page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 16px;
+}
+
+.rating-card {
+    background: white;
+    width: 100%;
+    max-width: 620px;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(30, 30, 60, 0.08);
+}
+
+
+/* 3. Heading */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: #7774d8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.page-header h1 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.page-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+
+/* 4. Section headings */
+
+.rating-section,
+.review-section,
+.cookie-section {
+    margin-bottom: 30px;
+}
+
+.rating-section h2,
+.review-section h2,
+.cookie-section h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* 5. Emoji rating meter */
+
+.rating-meter {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.rating-option {
+    border: 1px solid #e8e8ef;
+    background: #fafaff;
+    border-radius: 12px;
+    padding: 12px 4px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    color: #333;
+}
+
+.rating-option:hover {
+    background: #eeeeff;
+    border-color: #7774d8;
+    transform: translateY(-3px);
+}
+
+.rating-option.selected {
+    background: #e8e7ff;
+    border: 2px solid #7774d8;
+    box-shadow: 0 4px 12px rgba(119, 116, 216, 0.15);
+}
+
+.emoji {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.number {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#rating-feedback {
+    color: #7774d8;
+    font-size: 13px;
+    margin-top: 14px;
+    text-align: center;
+}
+
+
+/* 6. Review textbox */
+
+textarea {
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+    padding: 15px;
+    border: 1px solid #e3e3eb;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+textarea:focus {
+    border-color: #7774d8;
+    box-shadow: 0 0 0 3px rgba(119, 116, 216, 0.1);
+}
+
+
+/* 7. Cookie bonus */
+
+.cookie-section {
+    background: #fff9eb;
+    border: 1px solid #f4e4bd;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.cookie-section h2 {
+    color: #9a6b1e;
+}
+
+.cookie-section select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ead9b2;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+}
+
+
+/* 8. Submit button */
+
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    background: #7774d8;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.submit-button:hover {
+    background: #625fc0;
+    transform: translateY(-2px);
+}
+
+.submit-button:focus-visible,
+.rating-option:focus-visible,
+.cookie-section select:focus-visible {
+    outline: 3px solid #7774d8;
+    outline-offset: 3px;
+}
+
+
+/* 9. Messages and footer */
+
+.flash-message {
+    background: #eef8ee;
+    color: #28743a;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.page-footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+
+/* 10. Mobile responsiveness */
+
+@media (max-width: 480px) {
+
+    .rating-card {
+        padding: 25px 18px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .rating-meter {
+        gap: 7px;
+    }
+
+    .rating-option {
+        padding: 10px 2px;
+    }
+
+    .emoji {
+        font-size: 21px;
+    }
+}

@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Rating</title>
+
+    <!-- Our CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <section class="rating-card">
+
+            <!-- Website heading -->
+            <header class="page-header">
+                <span class="eyebrow">YOUR RIDE, YOUR VOICE</span>
+
+                <h1>Driver Rating</h1>
+
+                <p>How was your ride today?</p>
+            </header>
+
+
+            <!-- Display messages from Flask -->
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- Rating form -->
+            <form action="{{ url_for('submit_review') }}" method="POST">
+
+                <section class="rating-section">
+
+                    <h2>Rate your experience</h2>
+
+                    <p class="section-description">
+                        Choose an emoji that describes your ride.
+                    </p>
+
+                    <!-- Rating meter -->
+                    <div class="rating-meter">
+
+                        <button type="button" class="rating-option" data-rating="1">
+                            <span class="emoji">😨</span>
+                            <span class="number">1</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="2">
+                            <span class="emoji">😰</span>
+                            <span class="number">2</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="3">
+                            <span class="emoji">🥴</span>
+                            <span class="number">3</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="4">
+                            <span class="emoji">😠</span>
+                            <span class="number">4</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="5">
+                            <span class="emoji">😬</span>
+                            <span class="number">5</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="6">
+                            <span class="emoji">🫤</span>
+                            <span class="number">6</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="7">
+                            <span class="emoji">🙂</span>
+                            <span class="number">7</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="8">
+                            <span class="emoji">☺️</span>
+                            <span class="number">8</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="9">
+                            <span class="emoji">😁</span>
+                            <span class="number">9</span>
+                        </button>
+
+                        <button type="button" class="rating-option" data-rating="10">
+                            <span class="emoji">🥰</span>
+                            <span class="number">10</span>
+                        </button>
+
+                    </div>
+
+                    <!-- Stores the selected rating -->
+                    <input type="hidden" name="rating" id="selected-rating">
+
+                    <p id="rating-feedback">
+                        No rating selected yet.
+                    </p>
+
+                </section>
+
+
+                <!-- Driver review -->
+                <section class="review-section">
+
+                    <h2>Your Driver Review</h2>
+
+                    <p class="section-description">
+                        Tell us a little about your experience.
+                    </p>
+
+                    <textarea
+                        name="review"
+                        id="review"
+                        placeholder="What went well? What could have been better?"
+                        maxlength="1000"
+                        required
+                    ></textarea>
+
+                </section>
+
+
+                <!-- Cookie bonus -->
+                <section class="cookie-section" id="cookie-section" hidden>
+
+                    <h2>🍪 Drop a cookie</h2>
+
+                    <p class="section-description">
+                        Had a lovely ride? Leave your driver a little bonus!
+                    </p>
+
+                    <select name="cookies" id="cookies">
+
+                        <option value="0">No cookie</option>
+                        <option value="1">🍪 1 Cookie</option>
+                        <option value="2">🍪 2 Cookies</option>
+                        <option value="3">🍪 3 Cookies</option>
+                        <option value="5">🍪 5 Cookies</option>
+
+                    </select>
+
+                </section>
+
+
+                <!-- Submit -->
+                <button type="submit" class="submit-button">
+                    Submit Review →
+                </button>
+
+            </form>
+
+            <footer class="page-footer">
+                Your feedback makes every ride better.
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- Our JavaScript file -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
